@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MockForge — Professional Mockup Generator</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="navbar navbar-dark">
+    <div class="container-fluid px-3">
+      <span class="navbar-brand">
+        Mock<span>Forge</span>
+        <span class="nav-badge">Beta</span>
+      </span>
+      <div class="d-flex align-items-center gap-2">
+        <span class="info-pill d-none d-sm-flex">
+          <i class="bi bi-keyboard"></i> Arrow keys to nudge
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════ HERO STRIP ══════════ -->
+  <div class="hero-strip">
+    <h1>Design your<br><span style="background:linear-gradient(135deg,#6c63ff,#ff6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent">perfect mockup</span></h1>
+    <p>Upload any product image · Place your logo · Export in high quality</p>
+  </div>
+
+  <!-- ══════════ MAIN LAYOUT ══════════ -->
+  <div class="container-fluid py-3 px-2 px-md-3">
+    <div class="row g-3">
+
+      <!-- ─── LEFT COLUMN: Controls ─── -->
+      <div class="col-12 col-lg-4 col-xl-3">
+        <div class="d-flex flex-column gap-3">
+
+          <!-- ── Step 1: Upload Logo ── -->
+          <div class="card-panel">
+            <div class="section-label">
+              <span class="step-dot" id="step-logo">1</span>
+              <i class="bi bi-image"></i> Upload Logo
+            </div>
+
+            <div class="upload-zone" id="logoDropZone">
+              <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/gif" />
+              <div class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+              <p><strong>Click or drag &amp; drop</strong><br>PNG, JPG, WebP · Max 20 MB</p>
+            </div>
+
+            <img id="logoPreview" class="preview-thumb" alt="Logo preview" />
+
+            <div class="upload-actions">
+              <button class="btn-remove" id="removeLogoBtn">
+                <i class="bi bi-x"></i> Remove
+              </button>
+            </div>
+          </div>
+
+          <!-- ── Step 2: Upload Mockup ── -->
+          <div class="card-panel">
+            <div class="section-label">
+              <span class="step-dot" id="step-mockup">2</span>
+              <i class="bi bi-box"></i> Mockup Product
+            </div>
+
+            <div class="upload-zone" id="mockupDropZone">
+              <input type="file" id="mockupInput" accept="image/png,image/jpeg,image/webp" />
+              <div class="upload-icon"><i class="bi bi-file-earmark-image"></i></div>
+              <p><strong>Upload your product</strong><br>T-shirt, cap, apron, uniform…</p>
+            </div>
+
+            <img id="mockupPreview" class="preview-thumb" alt="Mockup preview" />
+
+            <div class="upload-actions">
+              <button class="btn-remove" id="removeMockupBtn">
+                <i class="bi bi-x"></i> Remove
+              </button>
+            </div>
+
+            <!-- Sample mockups -->
+            <div class="divider"></div>
+            <p style="font-size:.78rem;color:var(--muted);margin-bottom:.4rem;">
+              <i class="bi bi-lightning-charge-fill" style="color:var(--accent)"></i>
+              Quick-load sample:
+            </p>
+            <div class="sample-grid" id="sampleGrid"></div>
+          </div>
+
+          <!-- ── Step 3: Background ── -->
+          <div class="card-panel">
+            <div class="section-label">
+              <span class="step-dot">3</span>
+              <i class="bi bi-layers"></i> Background
+            </div>
+
+            <!-- Tab switcher -->
+            <div class="bg-tab-group">
+              <button class="bg-tab active" data-tab="color">Color</button>
+              <button class="bg-tab" data-tab="image">Image</button>
+              <button class="bg-tab" data-tab="none">None</button>
+            </div>
+
+            <!-- Color Panel -->
+            <div class="bg-panel active" id="bgPanel-color">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <input type="color" id="bgColorPicker" value="#1e222e" title="Background color" />
+                <span style="font-size:.8rem;color:var(--muted)">Custom color</span>
+              </div>
+              <div class="color-swatches" id="colorSwatches"></div>
+            </div>
+
+            <!-- Image Panel -->
+            <div class="bg-panel" id="bgPanel-image">
+              <div class="upload-zone small" id="bgImageDropZone">
+                <input type="file" id="bgImageInput" accept="image/png,image/jpeg,image/webp" />
+                <div class="upload-icon"><i class="bi bi-image-fill"></i></div>
+                <p><strong>Upload background image</strong></p>
+              </div>
+
+              <!-- Fit options -->
+              <div class="mt-2 d-flex gap-1 flex-wrap">
+                <button class="ctrl-btn active" data-fit="cover" style="font-size:.7rem;flex:unset;padding:4px 10px;">Cover</button>
+                <button class="ctrl-btn" data-fit="contain" style="font-size:.7rem;flex:unset;padding:4px 10px;">Contain</button>
+                <button class="ctrl-btn" data-fit="center" style="font-size:.7rem;flex:unset;padding:4px 10px;">Center</button>
+              </div>
+
+              <!-- Blur slider -->
+              <div class="adj-row mt-2">
+                <label>Blur</label>
+                <input type="range" id="bgBlurSlider" min="0" max="20" value="0" />
+                <span class="adj-value" id="bgBlurValue">0px</span>
+              </div>
+            </div>
+
+            <!-- Transparent Panel -->
+            <div class="bg-panel" id="bgPanel-none">
+              <div class="transparent-preview">Transparent (PNG export)</div>
+              <button class="btn-secondary-custom w-100 mt-2" id="bgTransparentBtn">
+                <i class="bi bi-eraser"></i> Remove Background
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /left column -->
+
+      <!-- ─── CENTER COLUMN: Canvas ─── -->
+      <div class="col-12 col-lg-8 col-xl-6">
+
+        <!-- Canvas Wrapper -->
+        <div class="canvas-wrapper">
+          <canvas id="mainCanvas" width="800" height="600"></canvas>
+
+          <!-- Empty state -->
+          <div class="canvas-empty" id="canvasEmpty" style="display:flex;flex-direction:column;align-items:center">
+            <span class="empty-icon">🎨</span>
+            <p>Upload a mockup or choose a sample<br>to get started</p>
+          </div>
+        </div>
+
+        <!-- Quick canvas actions -->
+        <div class="canvas-controls mt-0">
+          <button class="ctrl-btn" id="btnCenter" title="Center logo">
+            <i class="bi bi-arrows-move"></i> Center
+          </button>
+          <button class="ctrl-btn" id="btnFlipH" title="Flip horizontal">
+            <i class="bi bi-symmetry-horizontal"></i> Flip
+          </button>
+          <button class="ctrl-btn" id="btnResetLogo" title="Reset logo adjustments">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+          <button class="ctrl-btn danger" id="btnRemoveLogo" title="Remove logo">
+            <i class="bi bi-trash3"></i> Remove
+          </button>
+        </div>
+
+        <!-- Keyboard hint -->
+        <p class="mt-2 text-center" style="font-size:.73rem;color:var(--muted)">
+          <i class="bi bi-mouse2"></i> Drag logo to reposition &nbsp;·&nbsp;
+          <i class="bi bi-keyboard"></i> Arrow keys to nudge
+        </p>
+
+      </div><!-- /center column -->
+
+      <!-- ─── RIGHT COLUMN: Adjustments + Export ─── -->
+      <div class="col-12 col-xl-3">
+        <div class="d-flex flex-column gap-3">
+
+          <!-- ── Logo Adjustments ── -->
+          <div class="card-panel">
+            <div class="section-label">
+              <span class="step-dot">4</span>
+              <i class="bi bi-sliders"></i> Logo Adjustments
+            </div>
+
+            <!-- Scale -->
+            <div class="adj-row">
+              <label>Size</label>
+              <input type="range" id="scaleSlider" min="10" max="300" value="100" />
+              <span class="adj-value" id="scaleValue">100%</span>
+            </div>
+
+            <!-- Rotation -->
+            <div class="adj-row">
+              <label>Rotate</label>
+              <input type="range" id="rotateSlider" min="-180" max="180" value="0" />
+              <span class="adj-value" id="rotateValue">0°</span>
+            </div>
+
+            <!-- Opacity -->
+            <div class="adj-row">
+              <label>Opacity</label>
+              <input type="range" id="opacitySlider" min="10" max="100" value="100" />
+              <span class="adj-value" id="opacityValue">100%</span>
+            </div>
+
+            <button class="btn-reset-logo w-100 mt-1" id="btnResetLogo2"
+              onclick="document.getElementById('btnResetLogo').click()">
+              <i class="bi bi-arrow-counterclockwise"></i> Reset adjustments
+            </button>
+          </div>
+
+          <!-- ── Export ── -->
+          <div class="card-panel">
+            <div class="section-label">
+              <span class="step-dot">5</span>
+              <i class="bi bi-download"></i> Export
+            </div>
+
+            <p style="font-size:.8rem;color:var(--muted);margin-bottom:.9rem;line-height:1.5">
+              Exports at <strong style="color:var(--text)">2× resolution</strong> for
+              crisp print quality. PNG format preserves transparency.
+            </p>
+
+            <button class="btn-download" id="downloadBtn" disabled>
+              <i class="bi bi-download"></i> Download PNG
+            </button>
+
+            <div id="downloadTip" class="mt-2 text-center" style="font-size:.73rem;color:var(--muted)">
+              Add a mockup or logo to enable export
+            </div>
+          </div>
+
+          <!-- ── Tips ── -->
+          <div class="card-panel">
+            <div class="section-label">
+              <i class="bi bi-lightbulb"></i> Tips
+            </div>
+            <ul style="font-size:.78rem;color:var(--muted);padding-left:1.1rem;line-height:1.9;margin:0">
+              <li>Use <strong style="color:var(--text)">PNG logos</strong> with transparency for best results</li>
+              <li>Drag the logo directly on the canvas</li>
+              <li>Use arrow keys for precise nudging</li>
+              <li>Set background to <em>None</em> for transparent export</li>
+              <li>Upload high-res mockups for crisp output</li>
+            </ul>
+          </div>
+
+        </div>
+      </div><!-- /right column -->
+
+    </div><!-- /row -->
+  </div><!-- /container -->
+
+  <!-- Toast notifications container -->
+  <div id="toast-container"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- App JS -->
+  <script src="app.js"></script>
+
+  <!-- ── Enable download button when canvas has content ── -->
+  <script>
+    // Watch for state changes to enable download button
+    const origDraw = window.drawCanvas;
+    document.addEventListener('DOMContentLoaded', () => {
+      // Patch drawCanvas to also update download button state
+      const _draw = drawCanvas;
+      window._patchedDraw = function() {
+        _draw();
+        const hasContent = state.mockup.image || state.logo.image;
+        const btn = document.getElementById('downloadBtn');
+        const tip = document.getElementById('downloadTip');
+        btn.disabled = !hasContent;
+        tip.style.display = hasContent ? 'none' : 'block';
+      };
+      // Override
+      const origRef = drawCanvas;
+      // re-bind by overwriting after DOMContentLoaded
+      // We monkey-patch by calling _patchedDraw from app events
+      // Actually simpler: use MutationObserver on canvas, but let's just
+      // poll the state on every interaction via a tiny override:
+      document.addEventListener('click', () => {
+        setTimeout(() => {
+          const hasContent = state.mockup.image || state.logo.image;
+          const btn = document.getElementById('downloadBtn');
+          const tip = document.getElementById('downloadTip');
+          btn.disabled = !hasContent;
+          tip.style.display = hasContent ? 'none' : 'block';
+        }, 50);
+      });
+      // Also on input events
+      document.addEventListener('change', () => {
+        setTimeout(() => {
+          const hasContent = state.mockup.image || state.logo.image;
+          document.getElementById('downloadBtn').disabled = !hasContent;
+          document.getElementById('downloadTip').style.display = hasContent ? 'none' : 'block';
+        }, 300);
+      });
+    });
+  </script>
+
+</body>
+</html>
